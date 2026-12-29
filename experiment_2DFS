@@ -1,34 +1,51 @@
 def dfs_reward(graph, reward, start):
+
     stack = [start]
     visited = set()
     total = 0
 
     while stack:
-        node = stack.pop() 
-        if node not in visited:
-            visited.add(node)
-            total += reward[node]
-            print(f"Node: {node}, Reward: {reward[node]}, Total: {total}")
 
-            for neighbor in reversed(graph.get(node, [])):
-                if neighbor not in visited:
-                    stack.append(neighbor)
+        node = stack.pop()
+
+        if node not in visited:
+
+            visited.add(node)
+
+            total = total + reward[node]
+
+            print(node, reward[node], total)
+
+            for n in reversed(graph[node]):
+
+                if n not in visited:
+                    stack.append(n)
 
     return total
 
 
+# Graph representation
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': [],
+    'F': []
+}
 
-if __name__ == "__main__":
-    sample_graph = {
-        "A": ["B", "C"],
-        "B": ["D", "E"],
-        "C": ["F"],
-        "D": [],
-        "E": ["F"],
-        "F": [],
-    }
+# Rewards for each node
+reward = {
+    'A': 10,
+    'B': 20,
+    'C': 30,
+    'D': 40,
+    'E': 50,
+    'F': 60
+}
 
-    node_rewards = {"A": 5, "B": 10, "C": 3, "D": 8, "E": 2, "F": 7}
+start = 'A'
 
-    final_total = dfs_reward(sample_graph, node_rewards, "A")
-    print("Final Total Reward:", final_total)
+result = dfs_reward(graph, reward, start)
+
+print("Total Reward:", result)
